@@ -1,0 +1,50 @@
+RentMyBike.io — 10-Minute Presentation Script
+
+[0:00–0:45] Opening — Hook
+Good morning, everyone.
+I want you to imagine this—there’s a bike sitting in your garage. It’s been there for months, maybe years, barely touched. Now, imagine that same bike out on the road, earning you money, and helping someone else get around.
+
+That’s exactly the vision behind RentMyBike.io—a platform that makes it easy for bike owners to connect with people nearby who want to rent a bike.
+Today, I’m going to walk you through Phase 1 of the platform—how it works, the technology that powers it, and the journey so far.
+
+[0:45–2:00] The Vision
+RentMyBike.io is all about simplicity and trust. I wanted bike owners to have a platform where they could quickly register, log in, and manage their listings without feeling lost in complicated menus or technical steps.
+
+In this first phase, the focus is on the owner’s experience—making sure they can add their bikes, keep them updated, and present them in a way that’s both professional and appealing. I wanted owners to have complete control, from the moment they sign up to the moment they remove a listing.
+
+[2:00–4:00] What You Can Do Right Now
+When you land on the site, you can easily create an account through a clean registration form that checks everything as you type—so no mistakes slip through. Once you log in, you’re welcomed into a dashboard that feels familiar and easy to navigate.
+
+From there, you can add a bike—give it a name, a description, upload photos, maybe even a video if you want to show it off in style. You can see all your bikes in one place, click on any of them to view more details, and, if something changes, edit or delete the listing instantly.
+
+There’s also a simple “About Us” page so visitors can understand the story and purpose behind the platform. It’s straightforward, it’s clean, and it works exactly as you expect.
+
+[4:00–6:00] The Tech Behind It
+Under the hood, the platform is built with HTML5, CSS3, and plain JavaScript—no frameworks, just hand-written code for a lightweight and fast experience. JavaScript powers those real-time validations that make forms smooth to use.
+
+The backend runs on PHP 8.2.12 with PDO for secure database access, hosted on an Apache 2.4.58 server. The database is MariaDB 10.4.32, with two main tables: one for users, and one for bike details.
+
+Everything was developed locally using XAMPP with phpMyAdmin to manage the database. The goal from the start was a setup that’s reliable, easy to maintain, and ready to scale for more features later.
+
+[6:00–7:30] Designing the Experience
+For me, design is just as important as functionality. I wanted the site to feel natural to use.
+
+The homepage doubles as a bike listing view—you can instantly see what’s available, and navigation is always clear. All pages share a consistent look, optimized for a large display but still scrollable for forms and longer content. I started with simple wireframes to make sure everything had its place, and then built the final interface around those ideas.
+
+Little touches—like instant validation when entering your email—help make the experience smooth and avoid frustration. It’s about reducing friction so people can focus on renting or listing bikes, not figuring out how to use the site.
+
+[7:30–8:45] Getting It Running
+Setting up RentMyBike.io locally is quick.
+You drop the project folder into XAMPP’s htdocs, import the SQL file to set up the database, start Apache and MySQL, and you’re ready to go. From download to a working platform takes just a few minutes, which makes development, testing, and deployment painless.
+
+[8:45–9:45] A Quick Walkthrough
+When you visit the site, you’re greeted by a vibrant homepage with bikes on display and clear options to log in or register. Signing up is quick, logging in is seamless, and once inside your dashboard, adding a bike is just a few fields and an image upload away.
+
+You can browse your own listings, click into one to see all its details, and if you ever want to change something, editing or deleting it is instant. Your session stays active as you move around the site, and when you’re done, you can log out with one click.
+
+It’s simple, it’s clean, and it works exactly how you’d expect.
+
+[9:45–10:00] Wrapping Up
+Phase 1 of RentMyBike.io lays a strong technical and design foundation for what’s next. Right now, it’s perfect for owners to manage their bikes. In future phases, we’ll open it up to renters, add advanced search and filtering, and continue to refine the user experience.
+
+Thank you for your time—I’m excited to hear your feedback and ideas.

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentMyBike.io - Welcome</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Welcome Page -->
+    <div id="welcomePage" class="page welcome-page">
+        <header>
+            <nav class="container">
+                <a href="#" class="logo">RentMyBike.io</a>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('welcomePage')">Home</a></li>
+                    <li><a href="#" onclick="showPage('aboutPage')">About</a></li>
+                    <li><a href="#" id="loginLink" onclick="showLoginForm()" class="btn btn-secondary">Login</a></li>
+                    <li><a href="#" id="registerLink" onclick="showRegisterForm()" class="btn btn_reg">Register</a></li>
+                    <li><a href="#" id="dashboardLink" class="hidden" onclick="showPage('dashboardPage')">Dashboard</a>
+                    </li>
+                    <li><a href="#" id="logoutLink" class="hidden" onclick="logout()"
+                            class="btn btn-secondary">Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero container">
+            <h1>Rent Bikes, Anywhere</h1>
+            <p>Discover amazing bikes for rent from local owners in your area</p>
+            <div class="hero-buttons">
+                <a href="#" onclick="showRegisterForm()" class="btn">Get Started</a>
+                <a href="#" onclick="showLoginForm()" class="btn btn-secondary">Login</a>
+            </div>
+        </section>
+
+        <section class="latest-bikes">
+            <div class="container">
+                <h2 class="section-title">Latest Bikes Available</h2>
+                <div id="latestBikesGrid" class="bikes-grid">
+                    <!-- Latest bikes will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="registerPage" class="page hidden">
+        <header>
+            <nav class="container">
+                <a href="#" class="logo" onclick="showPage('welcomePage')">RentMyBike.io</a>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('welcomePage')">Home</a></li>
+                    <li><a href="#" onclick="showPage('aboutPage')">About</a></li>
+                    <li><a href="#" onclick="showLoginForm()">Login</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="form-container">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Create Account</h2>
+                <div id="registerMessage" class="success-message hidden"></div>
+                <div id="registerError" class="error-message hidden"></div>
+                <form id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Title</label>
+                            <select id="title" name="title">
+                                <option value="">Select Title</option>
+                                <option value="Mr">Mr</option>
+                                <option value="Ms">Ms</option>
+                                <option value="Mrs">Mrs</option>
+                                <option value="Dr">Dr</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="first_name" required>
+                            <div class="error-message" id="firstNameError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="last_name" required>
+                            <div class="error-message" id="lastNameError"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input type="text" id="username" name="username" required>
+                        <div class="error-message" id="usernameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address1">Address Line 1</label>
+                        <input type="text" id="address1" name="address1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address2">Address Line 2</label>
+                        <input type="text" id="address2" name="address2">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="address3">City</label>
+                            <input type="text" id="address3" name="address3">
+                        </div>
+                        <div class="form-group">
+                            <label for="postcode">Postcode</label>
+                            <input type="text" id="postcode" name="postcode">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephone">Phone Number</label>
+                        <input type="tel" id="telephone" name="telephone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">About You</label>
+                        <textarea id="description" name="description" rows="3"
+                            placeholder="Tell us about yourself..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <span id="registerBtnText">Create Account</span>
+                            <span id="registerLoading" class="loading hidden"></span>
+                        </button>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <p>Already have an account? <a href="#" onclick="showLoginForm()" style="color: #667eea;">Login
+                                here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Login to Your Account</h2>
+            <div id="loginMessage" class="success-message hidden"></div>
+            <div id="loginError" class="error-message hidden"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" name="username" required>
+                    <div class="error-message" id="loginUsernameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <span id="loginBtnText">Login</span>
+                        <span id="loginLoading" class="loading hidden"></span>
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 1rem;">
+                    <p>Don't have an account? <a href="#" onclick="closeModal('loginModal'); showRegisterForm()"
+                            style="color: #667eea;">Register here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page hidden">
+        <header>
+            <nav class="container">
+                <a href="#" class="logo" onclick="showPage('dashboardPage')">RentMyBike.io</a>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('dashboardPage')">Dashboard</a></li>
+                    <li><a href="#" onclick="showAddBikeModal()">Add Bike</a></li>
+                    <li><a href="#" onclick="showPage('aboutPage')">About</a></li>
+                    <li><a href="#" onclick="logout()" class="btn btn-secondary">Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="container dashboard">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div>
+                        <h2>Welcome back, <span id="userName">User</span>!</h2>
+                        <p>Manage your bike rentals and listings</p>
+                    </div>
+                    <button onclick="showAddBikeModal()" class="btn">Add New Bike</button>
+                </div>
+            </div>
+
+            <div class="bikes-list">
+                <h3 style="margin-bottom: 2rem;">Your Bikes</h3>
+                <div id="userBikesList">
+                    <!-- User bikes will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Bike Modal -->
+    <div id="bikeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bikeModal')">&times;</span>
+            <h2 id="bikeModalTitle" style="text-align: center; margin-bottom: 2rem; color: #333;">Add New Bike</h2>
+            <div id="bikeMessage" class="success-message hidden"></div>
+            <div id="bikeError" class="error-message hidden"></div>
+            <form id="bikeForm">
+                <input type="hidden" id="bikeId" name="vehicle_id">
+
+                <div class="form-group">
+                    <label for="bikeName">Bike Name *</label>
+                    <input type="text" id="bikeName" name="bike_name" required>
+                    <div class="error-message" id="bikeNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bikeDescription">Description</label>
+                    <textarea id="bikeDescription" name="bike_description" rows="3"
+                        placeholder="Describe your bike..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bikeCategory">Category</label>
+                        <select id="bikeCategory" name="bike_category">
+                            <option value="">Select Category</option>
+                            <option value="Mountain">Mountain</option>
+                            <option value="City">City</option>
+                            <option value="Road">Road</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="Electric">Electric</option>
+                            <option value="BMX">BMX</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bikeBrand">Brand</label>
+                        <input type="text" id="bikeBrand" name="brand" placeholder="e.g., Trek, Giant">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bikeModel">Model</label>
+                        <input type="text" id="bikeModel" name="model" placeholder="e.g., X-Caliber 8">
+                    </div>
+                    <div class="form-group">
+                        <label for="bikeYear">Year</label>
+                        <input type="number" id="bikeYear" name="year_manufactured" min="1980" max="2025">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dailyPrice">Daily Rate ($)</label>
+                        <input type="number" id="dailyPrice" name="rental_price_per_day" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="hourlyPrice">Hourly Rate ($)</label>
+                        <input type="number" id="hourlyPrice" name="rental_price_per_hour" step="0.01" min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bikeLocation">Location</label>
+                    <input type="text" id="bikeLocation" name="location" placeholder="e.g., Downtown, City Center">
+                </div>
+
+                <div class="form-group">
+                    <label for="bikeKeywords">Keywords</label>
+                    <input type="text" id="bikeKeywords" name="keywords" placeholder="e.g., mountain, trail, adventure">
+                </div>
+
+                <div class="form-group">
+                    <label for="availabilityStatus">Availability</label>
+                    <select id="availabilityStatus" name="availability_status">
+                        <option value="Available">Available</option>
+                        <option value="Unavailable">Unavailable</option>
+                        <option value="Maintenance">Under Maintenance</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bikeImages">Bike Images</label>
+                    <input type="file" id="bikeImages" name="images" multiple accept="image/*">
+                    <div style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">
+                        Select up to 5 images (JPEG, PNG, GIF)
+                    </div>
+                    <div class="error-message" id="bikeImagesError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bikeVideo">Video URL (optional)</label>
+                    <input type="url" id="bikeVideo" name="video_url" placeholder="https://youtube.com/watch?v=...">
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <span id="bikeBtnText">Add Bike</span>
+                        <span id="bikeLoading" class="loading hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bike Details Modal -->
+    <div id="bikeDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bikeDetailsModal')">&times;</span>
+            <div id="bikeDetailsContent">
+                <!-- Bike details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" class="page hidden">
+        <header>
+            <nav class="container">
+                <a href="#" class="logo" onclick="showPage('welcomePage')">RentMyBike.io</a>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('welcomePage')">Home</a></li>
+                    <li><a href="#" id="dashboardLinkAbout" class="hidden"
+                            onclick="showPage('dashboardPage')">Dashboard</a></li>
+                    <li><a href="#" id="loginLinkAbout" onclick="showLoginForm()">Login</a></li>
+                    <li><a href="#" id="logoutLinkAbout" class="hidden" onclick="logout()"
+                            class="btn btn-secondary">Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="container" style="padding: 4rem 0;">
+            <div class="form-container" style="max-width: 800px;">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">About RentMyBike.io</h2>
+                <div style="line-height: 1.8; color: #555;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Our Mission</h3>
+                    <p style="margin-bottom: 2rem;">
+                        RentMyBike.io is a revolutionary platform that connects bike owners with riders,
+                        creating a sustainable and community-driven bike rental ecosystem. Our mission is to
+                        make cycling more accessible while helping bike owners monetize their unused bicycles.
+                    </p>
+
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">How It Works</h3>
+                    <ul style="margin-bottom: 2rem; padding-left: 2rem;">
+                        <li style="margin-bottom: 0.5rem;">Register as a bike owner</li>
+                        <li style="margin-bottom: 0.5rem;">List your bikes with photos and details</li>
+                        <li style="margin-bottom: 0.5rem;">Set your rental prices</li>
+                        <li style="margin-bottom: 0.5rem;">Connect with local riders</li>
+                    </ul>
+
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Developer Information</h3>
+                    <p style="margin-bottom: 1rem;">
+                        This platform was developed as part of Phase 1 development for RentMyBike.io,
+                        focusing on creating a robust foundation for bike owners to manage their rental listings.
+                    </p>
+
+                    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-top: 2rem;">
+                        <h4 style="color: #333; margin-bottom: 1rem;">Technical Stack</h4>
+                        <ul style="padding-left: 2rem;">
+                            <li>Frontend: HTML5, CSS3, JavaScript</li>
+                            <li>Backend: PHP with PDO</li>
+                            <li>Database: MySQL</li>
+                            <li>Server: Apache</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let editingBikeId = null;
+        const API_BASE_URL = 'http://localhost/rentmybike/Server/api/';
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function () {
+            checkSession();
+            loadLatestBikes();
+            setupFormValidation();
+            setupFormListeners();
+        });
+
+        // Navigation functions
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+
+            if (pageId === 'dashboardPage' && currentUser) {
+                loadUserBikes();
+            }
+            updateNavigation();
+        }
+
+        function showRegisterForm() {
+            showPage('registerPage');
+        }
+
+        function showLoginForm() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function showAddBikeModal() {
+            editingBikeId = null;
+            document.getElementById('bikeModalTitle').textContent = 'Add New Bike';
+            document.getElementById('bikeBtnText').textContent = 'Add Bike';
+            document.getElementById('bikeForm').reset();
+            document.getElementById('bikeMessage').classList.add('hidden');
+            document.getElementById('bikeError').classList.add('hidden');
+            document.getElementById('bikeModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.getElementById(`${modalId.replace('Modal', '')}Form`)?.reset();
+            clearErrors(modalId.replace('Modal', '') + 'Form');
+        }
+
+        // Session Management
+        async function checkSession1() {
+            try {
+                const response = await fetch(`${API_BASE_URL}check_session.php`);
+                const data = await response.json();
+                if (data.logged_in) {
+                    currentUser = {
+                        user_id: data.user_id,
+                        username: data.username,
+                        first_name: data.first_name,
+                        last_name: data.last_name,
+                        email: data.email
+                    };
+                    console.error(data.logged_in);
+                    document.getElementById('userName').textContent = data.first_name;
+                    updateNavigation();
+                    if (window.location.hash === '#dashboard') {
+                        showPage('dashboardPage');
+                    }
+                } else {
+                    currentUser = null;
+                    updateNavigation();
+                    showPage('welcomePage');
+                }
+            } catch (error) {
+                console.error('Error checking session:', error);
+            }
+        }
+
+        async function checkSession() {
+            try {
+                const response = await fetch(`${API_BASE_URL}check_session.php`, {
+                    method: 'GET',
+                    credentials: 'include', // This is crucial for sessions
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.logged_in) {
+                    currentUser = {
+                        user_id: data.user_id,
+                        username: data.username,
+                        first_name: data.first_name,
+                        last_name: data.last_name,
+                        email: data.email
+                    };
+                    console.log(data.logged_in); // Changed from console.error
+                    document.getElementById('userName').textContent = data.first_name;
+                    updateNavigation();
+                    if (window.location.hash === '#dashboard') {
+                        showPage('dashboardPage');
+                    }
+                } else {
+                    currentUser = null;
+                    updateNavigation();
+                    showPage('welcomePage');
+                }
+            } catch (error) {
+                console.error('Error checking session:', error);
+            }
+        }
+
+        function updateNavigation() {
+            const isLoggedIn = !!currentUser;
+            document.getElementById('loginLink').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('registerLink').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('dashboardLink').classList.toggle('hidden', !isLoggedIn);
+            document.getElementById('logoutLink').classList.toggle('hidden', !isLoggedIn);
+            document.getElementById('loginLinkAbout').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('dashboardLinkAbout').classList.toggle('hidden', !isLoggedIn);
+            document.getElementById('logoutLinkAbout').classList.toggle('hidden', !isLoggedIn);
+        }
+
+        async function logout() {
+            try {
+                const response = await fetch(`${API_BASE_URL}logout`, { method: 'POST' });
+                const data = await response.json();
+                if (response.ok) {
+                    currentUser = null;
+                    updateNavigation();
+                    showPage('welcomePage');
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Error logging out:', error);
+                alert('Error logging out. Please try again.');
+            }
+        }
+
+        // Form Validation
+        function setupFormValidation() {
+            const forms = ['registerForm', 'loginForm', 'bikeForm'];
+            forms.forEach(formId => {
+                const form = document.getElementById(formId);
+                if (form) {
+                    form.addEventListener('input', () => validateForm(formId));
+                }
+            });
+        }
+
+        function validateForm(formId) {
+            let isValid = true;
+            clearErrors(formId);
+            const form = document.getElementById(formId);
+
+            if (formId === 'registerForm') {
+                const firstName = form.querySelector('#firstName').value.trim();
+                const lastName = form.querySelector('#lastName').value.trim();
+                const username = form.querySelector('#username').value.trim();
+                const email = form.querySelector('#email').value.trim();
+                const password = form.querySelector('#password').value.trim();
+                const confirmPassword = form.querySelector('#confirmPassword').value.trim();
+
+                if (!firstName) {
+                    setError('firstNameError', 'First name is required');
+                    isValid = false;
+                }
+                if (!lastName) {
+                    setError('lastNameError', 'Last name is required');
+                    isValid = false;
+                }
+                if (!username || username.length < 3) {
+                    setError('usernameError', 'Username must be at least 3 characters');
+                    isValid = false;
+                }
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    setError('emailError', 'Valid email is required');
+                    isValid = false;
+                }
+                if (!password || password.length < 6) {
+                    setError('passwordError', 'Password must be at least 6 characters');
+                    isValid = false;
+                }
+                if (password !== confirmPassword) {
+                    setError('confirmPasswordError', 'Passwords do not match');
+                    isValid = false;
+                }
+            } else if (formId === 'loginForm') {
+                const username = form.querySelector('#loginUsername').value.trim();
+                const password = form.querySelector('#loginPassword').value.trim();
+
+                if (!username) {
+                    setError('loginUsernameError', 'Username is required');
+                    isValid = false;
+                }
+                if (!password) {
+                    setError('loginPasswordError', 'Password is required');
+                    isValid = false;
+                }
+            } else if (formId === 'bikeForm') {
+                const bikeName = form.querySelector('#bikeName').value.trim();
+                const images = form.querySelector('#bikeImages').files;
+
+                if (!bikeName) {
+                    setError('bikeNameError', 'Bike name is required');
+                    isValid = false;
+                }
+                if (images.length > 5) {
+                    setError('bikeImagesError', 'Maximum 5 images allowed');
+                    isValid = false;
+                }
+                if (images.length > 0) {
+                    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+                    for (let file of images) {
+                        if (!allowedTypes.includes(file.type)) {
+                            setError('bikeImagesError', 'Only JPEG, PNG, or GIF images allowed');
+                            isValid = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            return isValid;
+        }
+
+        function setError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.classList.remove('hidden');
+        }
+
+        function clearErrors(formId) {
+            document.querySelectorAll(`#${formId} .error-message`).forEach(element => {
+                element.textContent = '';
+                element.classList.add('hidden');
+            });
+            if (formId === 'registerForm') {
+                document.getElementById('registerMessage').classList.add('hidden');
+                document.getElementById('registerError').classList.add('hidden');
+            } else if (formId === 'loginForm') {
+                document.getElementById('loginMessage').classList.add('hidden');
+                document.getElementById('loginError').classList.add('hidden');
+            } else if (formId === 'bikeForm') {
+                document.getElementById('bikeMessage').classList.add('hidden');
+                document.getElementById('bikeError').classList.add('hidden');
+            }
+        }
+
+        // Form Submission Listeners
+        function setupFormListeners() {
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('bikeForm').addEventListener('submit', handleBikeSubmit);
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            if (!validateForm('registerForm')) return;
+
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = {
+                username: formData.get('username'),
+                password: formData.get('password'),
+                first_name: formData.get('first_name'),
+                last_name: formData.get('last_name'),
+                email: formData.get('email'),
+                title: formData.get('title') || '',
+                gender: formData.get('gender') || '',
+                address1: formData.get('address1') || '',
+                address2: formData.get('address2') || '',
+                address3: formData.get('address3') || '',
+                postcode: formData.get('postcode') || '',
+                telephone: formData.get('telephone') || '',
+                description: formData.get('description') || '',
+                profile_url: ''
+            };
+
+            toggleLoading('registerLoading', true);
+            try {
+                const response = await fetch(`${API_BASE_URL}register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                toggleLoading('registerLoading', false);
+
+                if (response.ok) {
+                    document.getElementById('registerMessage').textContent = result.message;
+                    document.getElementById('registerMessage').classList.remove('hidden');
+                    form.reset();
+                    setTimeout(() => showLoginForm(), 2000);
+                } else {
+                    setError('registerError', result.message);
+                }
+            } catch (error) {
+                toggleLoading('registerLoading', false);
+                setError('registerError', 'Error registering. Please try again.');
+                console.error('Registration error:', error);
+            }
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            if (!validateForm('loginForm')) return;
+
+            const form = event.target;
+            const data = {
+                username: form.querySelector('#loginUsername').value,
+                password: form.querySelector('#loginPassword').value
+            };
+
+            toggleLoading('loginLoading', true);
+            try {
+                const response = await fetch(`${API_BASE_URL}login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                toggleLoading('loginLoading', false);
+
+                if (response.ok) {
+                    currentUser = {
+                        user_id: result.user_id,
+                        username: result.username,
+                        first_name: result.first_name,
+                        last_name: result.last_name,
+                        email: result.email
+                    };
+                    document.getElementById('userName').textContent = result.first_name;
+                    document.getElementById('loginMessage').textContent = result.message;
+                    document.getElementById('loginMessage').classList.remove('hidden');
+                    closeModal('loginModal');
+
+                    checkSession()
+
+                    showPage('dashboardPage');
+                } else {
+                    setError('loginError', result.message);
+                }
+            } catch (error) {
+                toggleLoading('loginLoading', false);
+                setError('loginError', 'Error logging in. Please try again.');
+                console.error('Login error:', error);
+            }
+        }
+
+        async function handleBikeSubmit(event) {
+            event.preventDefault();
+            if (!validateForm('bikeForm')) return;
+
+            const form = event.target;
+            const images = form.querySelector('#bikeImages').files;
+            let imageUrls = [];
+
+            // Upload images if present
+            if (images.length > 0) {
+                const formData = new FormData();
+                for (let file of images) {
+                    formData.append('images', file);
+                }
+                try {
+                    const response = await fetch(`${API_BASE_URL}upload_image`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const result = await response.json();
+                    if (response.ok) {
+                        imageUrls = result.files;
+                    } else {
+                        setError('bikeImagesError', result.message);
+                        return;
+                    }
+                } catch (error) {
+                    setError('bikeImagesError', 'Error uploading images.');
+                    console.error('Image upload error:', error);
+                    return;
+                }
+            }
+
+            const data = {
+                vehicle_id: editingBikeId || undefined,
+                bike_name: form.querySelector('#bikeName').value,
+                bike_description: form.querySelector('#bikeDescription').value || '',
+                bike_category: form.querySelector('#bikeCategory').value || '',
+                brand: form.querySelector('#bikeBrand').value || '',
+                model: form.querySelector('#bikeModel').value || '',
+                year_manufactured: form.querySelector('#bikeYear').value || null,
+                rental_price_per_day: parseFloat(form.querySelector('#dailyPrice').value) || 0,
+                rental_price_per_hour: parseFloat(form.querySelector('#hourlyPrice').value) || 0,
+                availability_status: form.querySelector('#availabilityStatus').value || 'Available',
+                location: form.querySelector('#bikeLocation').value || '',
+                keywords: form.querySelector('#bikeKeywords').value || '',
+                image_url: imageUrls[0] || '',
+                video_url: form.querySelector('#bikeVideo').value || '',
+                additional_images: imageUrls.slice(1) || [],
+                features: []
+            };
+
+            toggleLoading('bikeLoading', true);
+            try {
+                const url = editingBikeId ? `${API_BASE_URL}update_bike` : `${API_BASE_URL}add_bike`;
+                const method = editingBikeId ? 'PUT' : 'POST';
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                toggleLoading('bikeLoading', false);
+
+                if (response.ok) {
+                    document.getElementById('bikeMessage').textContent = result.message;
+                    document.getElementById('bikeMessage').classList.remove('hidden');
+                    form.reset();
+                    closeModal('bikeModal');
+                    if (currentUser) loadUserBikes();
+                } else {
+                    setError('bikeError', result.message);
+                }
+            } catch (error) {
+                toggleLoading('bikeLoading', false);
+                setError('bikeError', 'Error saving bike. Please try again.');
+                console.error('Bike submit error:', error);
+            }
+        }
+
+        // Load Bikes
+        async function loadLatestBikes() {
+            try {
+                const response = await fetch(`${API_BASE_URL}get_latest_bikes?limit=6`);
+                const bikes = await response.json();
+                const grid = document.getElementById('latestBikesGrid');
+                grid.innerHTML = '';
+
+                bikes.forEach(bike => {
+                    const card = document.createElement('div');
+                    card.className = 'bike-card';
+                    card.innerHTML = `
+                        <img src="${bike.image_url || ''}" class="${bike.image_url ? 'bike-image' : 'bike-image-placeholder'}" alt="${bike.bike_name}">
+                        <div class="bike-info">
+                            <div class="bike-name">${bike.bike_name}</div>
+                            <div class="bike-description">${bike.bike_description || 'No description available'}</div>
+                            <div class="bike-price">$${bike.rental_price_per_day}/day</div>
+                            <button class="btn btn-small" onclick="showBikeDetails(${bike.vehicle_id})">View Details</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading latest bikes:', error);
+            }
+        }
+
+        async function loadUserBikes() {
+            if (!currentUser) {
+                console.warn('No current user. Skipping bike load.');
+                return;
+            }
+            try {
+                const response = await fetch(`${API_BASE_URL}get_bikes`, {
+                    method: 'GET',
+                    // credentials: 'include' // Include cookies in the request
+                });
+                const list = document.getElementById('userBikesList');
+                list.innerHTML = '';
+
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        list.innerHTML = '<p>Please log in to view your bikes.</p>';
+                        console.error('Unauthorized access. Please log in.');
+                        // Optionally redirect to login page
+                        // window.location.href = '/login.html';
+                        return;
+                    }
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const bikes = await response.json();
+
+                if (!Array.isArray(bikes)) {
+                    if (bikes.message) {
+                        list.innerHTML = `<p>${bikes.message}</p>`;
+                        console.error('API error:', bikes.message);
+                    } else {
+                        list.innerHTML = '<p>Error loading bikes. Please try again.</p>';
+                        console.error('Response is not an array:', bikes);
+                    }
+                    return;
+                }
+
+                if (bikes.length === 0) {
+                    list.innerHTML = '<p>No bikes listed yet.</p>';
+                    return;
+                }
+
+                bikes.forEach(bike => {
+                    const item = document.createElement('div');
+                    item.className = 'bike-item';
+                    item.innerHTML = `
+                <div>
+                    <div class="bike-name">${bike.bike_name}</div>
+                    <div class="bike-description">${bike.bike_description || 'No description'}</div>
+                </div>
+                <div class="bike-actions">
+                    <button class="btn btn-small btn-edit" onclick="editBike(${bike.vehicle_id})">Edit</button>
+                    <button class="btn btn-small btn-delete" onclick="deleteBike(${bike.vehicle_id})">Delete</button>
+                    <button class="btn btn-small" onclick="showBikeDetails(${bike.vehicle_id})">View</button>
+                </div>
+            `;
+                    list.appendChild(item);
+                });
+            } catch (error) {
+                console.error('Error loading user bikes:', error);
+                const list = document.getElementById('userBikesList');
+                list.innerHTML = '<p>Error loading bikes. Please try again later.</p>';
+            }
+        }
+
+        async function showBikeDetails(bikeId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}get_bike?id=${bikeId}`);
+                const bike = await response.json();
+                if (response.ok) {
+                    const content = document.getElementById('bikeDetailsContent');
+                    content.innerHTML = `
+                        <h2 style="margin-bottom: 1rem;">${bike.bike_name}</h2>
+                        <img src="${bike.image_url || ''}" class="${bike.image_url ? 'bike-image' : 'bike-image-placeholder'}" alt="${bike.bike_name}" style="width: 100%; max-height: 300px;">
+                        <p><strong>Description:</strong> ${bike.bike_description || 'No description'}</p>
+                        <p><strong>Category:</strong> ${bike.bike_category || 'N/A'}</p>
+                        <p><strong>Brand:</strong> ${bike.brand || 'N/A'}</p>
+                        <p><strong>Model:</strong> ${bike.model || 'N/A'}</p>
+                        <p><strong>Year:</strong> ${bike.year_manufactured || 'N/A'}</p>
+                        <p><strong>Daily Rate:</strong> $${bike.rental_price_per_day || '0.00'}</p>
+                        <p><strong>Hourly Rate:</strong> $${bike.rental_price_per_hour || '0.00'}</p>
+                        <p><strong>Location:</strong> ${bike.location || 'N/A'}</p>
+                        <p><strong>Availability:</strong> ${bike.availability_status || 'N/A'}</p>
+                        <p><strong>Keywords:</strong> ${bike.keywords || 'N/A'}</p>
+                        ${bike.video_url ? `<p><strong>Video:</strong> <a href="${bike.video_url}" target="_blank">Watch Video</a></p>` : ''}
+                        ${bike.additional_images?.length > 0 ? `
+                            <p><strong>Additional Images:</strong></p>
+                            <div class="bikes-grid">
+                                ${bike.additional_images.map(img => `<img src="${img}" class="bike-image" style="width: 150px; height: 100px;" alt="Additional image">`).join('')}
+                            </div>
+                        ` : ''}
+                    `;
+                    document.getElementById('bikeDetailsModal').style.display = 'block';
+                } else {
+                    alert(bike.message);
+                }
+            } catch (error) {
+                console.error('Error loading bike details:', error);
+                alert('Error loading bike details.');
+            }
+        }
+
+        async function editBike(bikeId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}get_bike?id=${bikeId}`);
+                const bike = await response.json();
+                if (response.ok) {
+                    editingBikeId = bikeId;
+                    document.getElementById('bikeModalTitle').textContent = 'Edit Bike';
+                    document.getElementById('bikeBtnText').textContent = 'Update Bike';
+                    document.getElementById('bikeId').value = bike.vehicle_id;
+                    document.getElementById('bikeName').value = bike.bike_name;
+                    document.getElementById('bikeDescription').value = bike.bike_description || '';
+                    document.getElementById('bikeCategory').value = bike.bike_category || '';
+                    document.getElementById('bikeBrand').value = bike.brand || '';
+                    document.getElementById('bikeModel').value = bike.model || '';
+                    document.getElementById('bikeYear').value = bike.year_manufactured || '';
+                    document.getElementById('dailyPrice').value = bike.rental_price_per_day || '';
+                    document.getElementById('hourlyPrice').value = bike.rental_price_per_hour || '';
+                    document.getElementById('bikeLocation').value = bike.location || '';
+                    document.getElementById('bikeKeywords').value = bike.keywords || '';
+                    document.getElementById('availabilityStatus').value = bike.availability_status || 'Available';
+                    document.getElementById('bikeVideo').value = bike.video_url || '';
+                    document.getElementById('bikeModal').style.display = 'block';
+                } else {
+                    alert(bike.message);
+                }
+            } catch (error) {
+                console.error('Error loading bike for edit:', error);
+                alert('Error loading bike details.');
+            }
+        }
+
+        async function deleteBike(bikeId) {
+            if (!confirm('Are you sure you want to delete this bike?')) return;
+            try {
+                const response = await fetch(`${API_BASE_URL}delete_bike`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ vehicle_id: bikeId })
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    alert(result.message);
+                    loadUserBikes();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Error deleting bike:', error);
+                alert('Error deleting bike.');
+            }
+        }
+
+        function toggleLoading(elementId, show) {
+            document.getElementById(elementId).classList.toggle('hidden', !show);
+            const btnText = elementId.replace('Loading', 'BtnText');
+            document.getElementById(btnText).classList.toggle('hidden', show);
+        }
+    </script>
+</body>
+
+</html>
